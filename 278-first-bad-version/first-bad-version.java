@@ -4,16 +4,16 @@
 public class Solution extends VersionControl {
     public int firstBadVersion(int n) {
         int s=0;
+        int e=n;
         int ans=-1;
-        while(s<=n){
-            int mid=s+(n-s)/2;
-            if( isBadVersion(mid)){
+        while(s<=e){
+            int mid=s+(e-s)/2;
+            if(isBadVersion(mid)){
+                System.out.print("midhit");
                 ans=mid;
-                n=mid-1;
+                e=mid-1;
             }
-            else{
-                s=mid+1;
-            }
+            else s=mid+1;
         }
         return ans;
     }
